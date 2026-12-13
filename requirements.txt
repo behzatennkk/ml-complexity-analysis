@@ -3,5 +3,5 @@ pandas==2.2.3
 numpy
 matplotlib
 seaborn
-psutil==5.9.5
+psutil>=6.0.0
 codecarbon==3.3.3
