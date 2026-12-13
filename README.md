@@ -32,3 +32,22 @@ Gerekli paketlerin kurulumu için:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Deneyleri baştan çalıştırmak için (CPU'ya bağlı olarak birkaç dakika sürer; `results/metrics.csv` ve `results/system_info.txt` dosyalarını üretir; veri seti OpenML'den indirildiği için internet bağlantısı gerekir):
+
+```bash
+python src/run_experiments.py
+```
+
+Özet tabloyu (`results/summary_100pct.csv`) ve grafikleri (`results/figures/*.png`) `metrics.csv` dosyasından yeniden oluşturmak için:
+
+```bash
+python src/plot_results.py
+```
+
+## Klasör Yapısı
+- `src/run_experiments.py`: 125 deneylik ölçeklenme ve enerji/bellek/süre ölçüm betiği
+- `src/plot_results.py`: `summary_100pct.csv` özet tablosunu ve 300 DPI ölçeklenme/ödünleşim grafiklerini üreten betik
+- `results/`: Ham deney kayıtları (`metrics.csv`), %100 özet tablo (`summary_100pct.csv`), ortam bilgisi (`system_info.txt`) ve `figures/` altında 4 grafik
+- `requirements.txt`: Python bağımlılık listesi
